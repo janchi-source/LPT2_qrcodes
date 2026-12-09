@@ -1,3 +1,15 @@
+# LPT2: QR app for a camp game (English summary)
+
+A web app that ran a full-day game at a 2026 summer camp. More than 100 children wore QR wristbands, and animators scanned them with their phones at 10 stations while the children were sorted back into their 10 home groups. Built with plain Node.js and no npm dependencies, so it runs on any laptop over local Wi-Fi without internet, or on Vercel with Supabase.
+
+Concurrency: on Vercel several requests can run at once, so two animators scanning in the same second could overwrite each other. Each request therefore runs as a transaction: it reads the whole game state, changes it in memory, and writes it back with a compare-and-swap on a version column in Postgres. If someone else wrote first, the request retries on fresh data, up to 6 times. Without Supabase the app falls back to Redis, and locally to JSON files.
+
+Tests: run npm test. They simulate a full game with 105 children, check that 10 simultaneous scans against a fake PostgREST lose nothing, and check that a game whose setup cannot finish refuses to start. CI runs them on every push.
+
+The full documentation below is in Slovak.
+
+---
+
 # LPT2 — Rozdeľovacia hra (doobedie)
 
 Logistická appka na správu rozdeľovacej hry: 10 skupín, 10 stanovíšť v kruhu po areáli,
