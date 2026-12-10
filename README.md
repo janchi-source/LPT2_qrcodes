@@ -1,4 +1,4 @@
-# LPT2: QR app for a camp game (English summary)
+# LPT2: QR app for a camp game
 
 A web app that ran a full-day game at a 2026 summer camp. More than 100 children wore QR wristbands, and animators scanned them with their phones at 10 stations while the children were sorted back into their 10 home groups. Built with plain Node.js and no npm dependencies, so it runs on any laptop over local Wi-Fi without internet, or on Vercel with Supabase.
 
